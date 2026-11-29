@@ -11,7 +11,7 @@ import styles from './page.module.css'
 export const metadata: Metadata = {
   title: 'Testimonials and Reviews from Our Travelers',
   description:
-    'Read what families, teams and travelers say about their Philippine and international trips planned by Enjoy Ka Dito.',
+    'Read what families, teams and travelers say about their Philippine and international trips planned by Enjoy Ka Dito. Plan your own trip with a free quote.',
   alternates: { canonical: '/testimonials' },
 }
 
