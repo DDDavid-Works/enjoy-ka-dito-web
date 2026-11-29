@@ -10,8 +10,8 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Tour Packages', to: '/tour-packages' },
   { label: 'Travel Services', to: '/travel-services' },
-  { label: 'About Us', to: '/about-us' },
   { label: 'Testimonials', to: '/testimonials' },
+  { label: 'About Us', to: '/about-us' },
   { label: 'Contact Us', to: '/contact-us' },
 ]
 
