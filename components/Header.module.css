@@ -151,6 +151,33 @@
   transform: rotate(-45deg);
 }
 
+/* Between the phone menu and wide screens the six links barely fit: tighten the bar, keep labels on one line. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav {
+    gap: 18px;
+  }
+
+  .navLink {
+    white-space: nowrap;
+  }
+
+  .logoCompany {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1000px) {
+  .header,
+  .scrolled {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+}
+
 @media (max-width: 900px) {
   .header,
   .scrolled {

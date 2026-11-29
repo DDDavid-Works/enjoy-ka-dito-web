@@ -7,6 +7,7 @@ const STATIC_PATHS = [
   '/tour-packages',
   '/travel-services',
   '/about-us',
+  '/testimonials',
   '/contact-us',
   '/request-a-quote',
   '/corporate-team-building',

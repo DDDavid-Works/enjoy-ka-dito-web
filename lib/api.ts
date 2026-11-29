@@ -1,6 +1,7 @@
 import type { Package, PackageInput } from '@/types/package'
 import type { Inquiry, InquiryInput } from '@/types/inquiry'
 import type { Hotel, HotelInput } from '@/types/hotel'
+import type { Testimonial, TestimonialInput } from '@/types/testimonial'
 import type { Quotation, QuotationDefaults, QuotationInput } from '@/types/quotation'
 import type { CompanyDetails } from '@/types/company'
 import type { User, UserInput } from '@/types/user'
@@ -88,6 +89,18 @@ export const hotelsApi = {
   update: (id: string, data: Partial<HotelInput>) =>
     request<Hotel>(`/hotels/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
   remove: (id: string) => request<void>(`/hotels/${id}`, { method: 'DELETE' }),
+}
+
+export const testimonialsApi = {
+  // Admins with the Testimonials module also get drafts.
+  list: () => request<Testimonial[]>('/testimonials'),
+  get: (id: string) => request<Testimonial>(`/testimonials/${id}`),
+  create: (data: TestimonialInput) =>
+    request<Testimonial>('/testimonials', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id: string, data: Partial<TestimonialInput>) =>
+    request<Testimonial>(`/testimonials/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  reorder: (ids: string[]) => request<void>('/testimonials/reorder', { method: 'PATCH', body: JSON.stringify({ ids }) }),
+  remove: (id: string) => request<void>(`/testimonials/${id}`, { method: 'DELETE' }),
 }
 
 export const inquiriesApi = {

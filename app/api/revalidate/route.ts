@@ -1,8 +1,8 @@
 import { timingSafeEqual } from 'node:crypto'
 import { revalidateTag } from 'next/cache'
 
-// Only tags the site actually caches (see lib/packages.ts and lib/company.ts) can be revalidated.
-const TAG_PATTERN = /^(packages|company|package:[a-z0-9-]{1,200})$/
+// Only tags the site actually caches (see lib/packages.ts, lib/company.ts and lib/testimonials.ts) can be revalidated.
+const TAG_PATTERN = /^(packages|company|testimonials|package:[a-z0-9-]{1,200})$/
 
 function secretMatches(provided: string | null) {
   const expected = process.env.REVALIDATE_SECRET

@@ -3,7 +3,9 @@ import Link from 'next/link'
 import AgencyJsonLd from '@/components/AgencyJsonLd'
 import CoverImage from '@/components/CoverImage'
 import Icon, { type IconName } from '@/components/Icon'
+import TestimonialCard from '@/components/TestimonialCard'
 import { HERO_PHOTOS } from '@/lib/hero-photos'
+import { getTestimonials } from '@/lib/testimonials'
 import styles from './page.module.css'
 
 const TRUST_BADGES = [
@@ -51,7 +53,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-export default function Home() {
+export default async function Home() {
+  const featured = (await getTestimonials({ featured: true })).slice(0, 3)
+
   return (
     <main>
       <AgencyJsonLd />
@@ -107,6 +111,20 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {featured.length > 0 && (
+        <section className={styles.testimonials}>
+          <h2 className={styles.sectionTitle}>What our travelers say.</h2>
+          <div className={styles.testimonialGrid}>
+            {featured.map((testimonial) => (
+              <TestimonialCard key={testimonial.id} testimonial={testimonial} compact headingLevel="h3" />
+            ))}
+          </div>
+          <Link href="/testimonials" className={styles.testimonialsLink}>
+            Read all testimonials
+          </Link>
+        </section>
+      )}
     </main>
   )
 }

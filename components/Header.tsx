@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Tour Packages', to: '/tour-packages' },
   { label: 'Travel Services', to: '/travel-services' },
   { label: 'About Us', to: '/about-us' },
+  { label: 'Testimonials', to: '/testimonials' },
   { label: 'Contact Us', to: '/contact-us' },
 ]
 

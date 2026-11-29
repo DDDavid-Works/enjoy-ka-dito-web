@@ -24,6 +24,17 @@ const MODULE_GROUPS: { title: string; modules: DashboardModule[] }[] = [
     ],
   },
   {
+    title: 'Website',
+    modules: [
+      {
+        module: 'testimonials',
+        to: '/admin/testimonials',
+        title: 'Testimonials',
+        desc: 'Add client testimonials and reviews, with photos.',
+      },
+    ],
+  },
+  {
     title: 'Settings',
     modules: [
       { module: 'users', to: '/admin/users', title: 'Users', desc: 'Manage who can log in, and change passwords.' },

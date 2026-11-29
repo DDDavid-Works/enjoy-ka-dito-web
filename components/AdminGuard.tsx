@@ -10,6 +10,7 @@ const MODULE_BY_SECTION: Record<string, ModuleKey> = {
   packages: 'packages',
   inquiries: 'inquiries',
   hotels: 'hotels',
+  testimonials: 'testimonials',
   company: 'company',
   quotations: 'quotations',
   users: 'users',

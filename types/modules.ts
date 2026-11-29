@@ -4,6 +4,7 @@ export const MODULES = [
   { key: 'quotations', label: 'Quotations' },
   { key: 'packages', label: 'Tour Packages' },
   { key: 'hotels', label: 'Hotels & Resorts' },
+  { key: 'testimonials', label: 'Testimonials' },
   { key: 'company', label: 'Company Details' },
   { key: 'users', label: 'Users' },
 ] as const
