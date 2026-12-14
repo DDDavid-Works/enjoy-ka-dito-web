@@ -228,6 +228,19 @@ export default function QuotationPrint() {
                   </div>
                 )}
 
+                {/* The trip day by day, on a page of its own after the prices. */}
+                {quotation.itinerary?.length > 0 && (
+                  <section className={`${styles.section} ${styles.newPage}`}>
+                    <h2 className={styles.heading}>Itinerary:</h2>
+                    {quotation.itinerary.map((day, i) => (
+                      <div key={i} className={`${styles.group} ${styles.itineraryDay}`}>
+                        {day.label.trim() && <p className={styles.tourTitle}>{day.label}</p>}
+                        {day.description.trim() && <p className={styles.remarks}>{day.description}</p>}
+                      </div>
+                    ))}
+                  </section>
+                )}
+
                 {quotation.accommodations.length > 0 && (
                   <section className={`${styles.section} ${styles.newPage}`}>
                     <h2 className={styles.heading}>Choose among the accommodation below:</h2>

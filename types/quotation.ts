@@ -1,4 +1,4 @@
-import type { QuotationAccommodation, QuotationInclusion, QuotationOptionalTour } from './package'
+import type { ItineraryDay, QuotationAccommodation, QuotationInclusion, QuotationOptionalTour } from './package'
 
 export type Quotation = {
   id: string
@@ -10,6 +10,7 @@ export type Quotation = {
   remarks: string
   package?: { id: string; title: string } | null
   inquiry?: { id: string; name: string } | null
+  itinerary: ItineraryDay[]
   inclusions: QuotationInclusion[]
   inclusionNotes: string
   paymentNotes: string

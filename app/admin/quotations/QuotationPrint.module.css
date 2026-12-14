@@ -361,7 +361,7 @@
     box-shadow: none;
   }
 
-  /* The accommodation choices and the important notes always start on a fresh page. */
+  /* The itinerary, the accommodation choices and the important notes always start on a fresh page. */
   .newPage {
     break-before: page;
     margin-top: 0;
@@ -378,4 +378,8 @@
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+}
+
+.itineraryDay {
+  margin-bottom: 12px;
 }

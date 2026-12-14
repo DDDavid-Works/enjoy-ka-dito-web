@@ -14,7 +14,7 @@ import { buildQuotationFromInquiry, sectionsFromPackage } from '@/lib/quotationP
 import { cleanRichText, isBlankHtml } from '@/lib/richText'
 import RichTextField from '@/components/RichTextField'
 import type { Hotel } from '@/types/hotel'
-import type { Package } from '@/types/package'
+import type { ItineraryDay, Package } from '@/types/package'
 import type { Quotation, QuotationDefaults, QuotationInput } from '@/types/quotation'
 import QuotationAccommodationsEditor from '../packages/QuotationAccommodationsEditor'
 import QuotationExclusionsEditor from '../packages/QuotationExclusionsEditor'
@@ -35,6 +35,7 @@ const EMPTY: QuotationInput = {
   quoteDate: null,
   travelDate: '',
   remarks: '',
+  itinerary: [],
   inclusions: [],
   inclusionNotes: '',
   paymentNotes: '',
@@ -154,6 +155,7 @@ export default function QuotationForm() {
           quoteDate: quotation.quoteDate ?? null,
           travelDate: quotation.travelDate ?? '',
           remarks: quotation.remarks ?? '',
+          itinerary: quotation.itinerary ?? [],
           inclusions: quotation.inclusions,
           inclusionNotes: quotation.inclusionNotes ?? '',
           paymentNotes: quotation.paymentNotes ?? '',
@@ -169,6 +171,13 @@ export default function QuotationForm() {
 
   function updateField<K extends keyof QuotationInput>(key: K, value: QuotationInput[K]) {
     setForm((prev) => ({ ...prev, [key]: value }))
+  }
+
+  function updateItinerary(index: number, field: keyof ItineraryDay, value: string) {
+    updateField(
+      'itinerary',
+      form.itinerary.map((day, i) => (i === index ? { ...day, [field]: value } : day)),
+    )
   }
 
   // Copy a package's quotation details into this quotation (replaces what's below).
@@ -233,6 +242,7 @@ export default function QuotationForm() {
       customerName: form.customerName.trim(),
       travelDate: form.travelDate.trim(),
       remarks: form.remarks.trim(),
+      itinerary: form.itinerary.filter((day) => day.label.trim() || day.description.trim()),
       inclusions: cleanInclusions(form.inclusions, { dropParentPrices: true }),
       inclusionNotes: cleanRichText(form.inclusionNotes),
       paymentNotes: cleanRichText(form.paymentNotes),
@@ -375,6 +385,40 @@ export default function QuotationForm() {
               Created from the inquiry by {fromInquiry.name} (see <Link href="/admin/inquiries">Inquiries</Link>)
             </p>
           )}
+
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>Itinerary</div>
+            {form.itinerary.map((day, index) => (
+              <div key={index} className={`${styles.listItem} ${styles.quoteCard}`}>
+                <div className={styles.itineraryItem}>
+                  <input
+                    value={day.label}
+                    onChange={(e) => updateItinerary(index, 'label', e.target.value)}
+                    placeholder="Day 1"
+                  />
+                  <textarea
+                    value={day.description}
+                    onChange={(e) => updateItinerary(index, 'description', e.target.value)}
+                    placeholder="What happens this day"
+                  />
+                </div>
+                <button
+                  type="button"
+                  className={styles.removeButton}
+                  onClick={() => updateField('itinerary', form.itinerary.filter((_, i) => i !== index))}
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className={styles.addButton}
+              onClick={() => updateField('itinerary', [...form.itinerary, { label: '', description: '' }])}
+            >
+              + Add day
+            </button>
+          </div>
 
           <QuotationInclusionsEditor
             showTotals

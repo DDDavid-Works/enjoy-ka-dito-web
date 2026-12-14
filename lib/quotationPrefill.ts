@@ -3,11 +3,12 @@ import type { Package } from '@/types/package'
 import type { QuotationInput } from '@/types/quotation'
 import { moveParentPricesIntoChildren } from '@/lib/quotationTotals'
 
-type Sections = Pick<QuotationInput, 'inclusions' | 'inclusionNotes' | 'accommodations' | 'exclusions' | 'optionalTours'>
+type Sections = Pick<QuotationInput, 'itinerary' | 'inclusions' | 'inclusionNotes' | 'accommodations' | 'exclusions' | 'optionalTours'>
 
 // A package's quotation details as an independent copy for a new quotation.
 export function sectionsFromPackage(pkg: Package): Sections {
   return {
+    itinerary: structuredClone(pkg.itinerary ?? []),
     inclusions: moveParentPricesIntoChildren(structuredClone(pkg.quotationInclusions ?? [])),
     inclusionNotes: pkg.quotationInclusionNotes ?? '',
     accommodations: structuredClone(pkg.quotationAccommodations ?? []),
